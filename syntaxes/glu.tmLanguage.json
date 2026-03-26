@@ -1,0 +1,510 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Glu",
+  "scopeName": "source.glu",
+  "fileTypes": ["glu"],
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#value-types" },
+    { "include": "#reference-types" },
+    { "include": "#async-keywords" },
+    { "include": "#stream-keywords" },
+    { "include": "#functional-keywords" },
+    { "include": "#error-keywords" },
+    { "include": "#unsafe-keywords" },
+    { "include": "#public-modifier" },
+    { "include": "#import-keywords" },
+    { "include": "#control-flow" },
+    { "include": "#declaration-keywords" },
+    { "include": "#type-names" },
+    { "include": "#security-namespaces" },
+    { "include": "#unsafe-namespaces" },
+    { "include": "#async-namespaces" },
+    { "include": "#io-namespaces" },
+    { "include": "#data-namespaces" },
+    { "include": "#crypto-namespaces" },
+    { "include": "#builtins" },
+    { "include": "#operators" },
+    { "include": "#functions" },
+    { "include": "#variables" },
+    { "include": "#constants" }
+  ],
+  "repository": {
+
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.glu",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.block.glu",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.triple.glu",
+          "begin": "\"\"\"",
+          "end": "\"\"\"",
+          "patterns": [{ "include": "#string-interpolation" }]
+        },
+        {
+          "name": "string.quoted.double.glu",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            { "name": "constant.character.escape.glu", "match": "\\\\[nrt\\\\\"0]" },
+            { "include": "#string-interpolation" }
+          ]
+        }
+      ]
+    },
+
+    "string-interpolation": {
+      "patterns": [
+        {
+          "name": "meta.interpolation.glu",
+          "begin": "\\$\\{",
+          "end": "\\}",
+          "beginCaptures": { "0": { "name": "punctuation.definition.interpolation.begin.glu" } },
+          "endCaptures": { "0": { "name": "punctuation.definition.interpolation.end.glu" } },
+          "patterns": [
+            { "include": "$self" }
+          ]
+        }
+      ]
+    },
+
+    "numbers": {
+      "patterns": [
+        { "name": "constant.numeric.hex.glu", "match": "\\b0[xX][0-9a-fA-F][0-9a-fA-F_]*\\b" },
+        { "name": "constant.numeric.binary.glu", "match": "\\b0[bB][01][01_]*\\b" },
+        { "name": "constant.numeric.float.glu", "match": "\\b[0-9][0-9_]*\\.[0-9][0-9_]*([eE][+-]?[0-9]+)?\\b" },
+        { "name": "constant.numeric.integer.glu", "match": "\\b[0-9][0-9_]*\\b" }
+      ]
+    },
+
+    "value-types": {
+      "comment": "VALUE SEMANTICS — structs, let, const, imutabilidade. Cor fria (azul/verde)",
+      "patterns": [
+        {
+          "name": "keyword.declaration.value.struct.glu",
+          "match": "\\b(struct)\\b"
+        },
+        {
+          "name": "keyword.declaration.value.let.glu",
+          "match": "\\b(let)\\b"
+        },
+        {
+          "name": "keyword.declaration.value.const.glu",
+          "match": "\\b(const)\\b"
+        },
+        {
+          "name": "keyword.declaration.value.enum.glu",
+          "match": "\\b(enum)\\b"
+        },
+        {
+          "name": "keyword.declaration.value.trait.glu",
+          "match": "\\b(trait)\\b"
+        }
+      ]
+    },
+
+    "reference-types": {
+      "comment": "REFERENCE SEMANTICS — classes, var, mutabilidade. Cor quente (laranja/vermelho)",
+      "patterns": [
+        {
+          "name": "keyword.declaration.reference.class.glu",
+          "match": "\\b(class)\\b"
+        },
+        {
+          "name": "keyword.declaration.reference.var.glu",
+          "match": "\\b(var)\\b"
+        }
+      ]
+    },
+
+    "async-keywords": {
+      "comment": "ASYNC/CONCURRENCY — tudo que roda em paralelo ou async. Cor roxa/lilás",
+      "patterns": [
+        {
+          "name": "keyword.control.async.glu",
+          "match": "\\b(async)\\b"
+        },
+        {
+          "name": "keyword.control.async.await.glu",
+          "match": "\\b(await)\\b"
+        },
+        {
+          "name": "keyword.control.async.actor.glu",
+          "match": "\\b(actor)\\b"
+        },
+        {
+          "name": "keyword.control.async.spawn.glu",
+          "match": "\\b(spawn)\\b"
+        }
+      ]
+    },
+
+    "stream-keywords": {
+      "comment": "STREAMING — dados contínuos. Cor azul oceano",
+      "patterns": [
+        {
+          "name": "keyword.control.stream.glu",
+          "match": "\\b(stream)\\b"
+        },
+        {
+          "name": "keyword.control.stream.emit.glu",
+          "match": "\\b(emit)\\b"
+        }
+      ]
+    },
+
+    "functional-keywords": {
+      "comment": "FUNCTIONAL PATTERNS — match, guard, where, pipe. Cor ciano/teal",
+      "patterns": [
+        {
+          "name": "keyword.control.functional.match.glu",
+          "match": "\\b(match)\\b"
+        },
+        {
+          "name": "keyword.control.functional.guard.glu",
+          "match": "\\b(guard)\\b"
+        },
+        {
+          "name": "keyword.control.functional.where.glu",
+          "match": "\\b(where)\\b"
+        },
+        {
+          "name": "keyword.control.functional.in.glu",
+          "match": "\\b(in)\\b"
+        }
+      ]
+    },
+
+    "error-keywords": {
+      "comment": "ERROR HANDLING — Result, panic. Cor amarelo/gold",
+      "patterns": [
+        {
+          "name": "keyword.control.error.panic.glu",
+          "match": "\\b(panic)\\b"
+        }
+      ]
+    },
+
+    "unsafe-keywords": {
+      "comment": "UNSAFE/MUTABLE — coisas que exigem atenção. Cor vermelha/warning",
+      "patterns": [
+        {
+          "name": "keyword.other.unsafe.glu",
+          "match": "\\b(unsafe)\\b"
+        },
+        {
+          "name": "keyword.other.mutable.glu",
+          "match": "\\b(mut)\\b"
+        }
+      ]
+    },
+
+    "public-modifier": {
+      "comment": "PUBLIC — visibilidade. Bold/bright",
+      "patterns": [
+        {
+          "name": "keyword.other.visibility.public.glu",
+          "match": "\\b(pub)\\b"
+        }
+      ]
+    },
+
+    "import-keywords": {
+      "comment": "IMPORTS — módulos",
+      "patterns": [
+        {
+          "name": "keyword.control.import.glu",
+          "match": "\\b(import)\\b"
+        },
+        {
+          "name": "keyword.control.import.from.glu",
+          "match": "\\b(from)\\b"
+        },
+        {
+          "name": "keyword.control.import.as.glu",
+          "match": "\\b(as)\\b"
+        }
+      ]
+    },
+
+    "control-flow": {
+      "comment": "CONTROL FLOW — standard flow",
+      "patterns": [
+        {
+          "name": "keyword.control.flow.glu",
+          "match": "\\b(if|else|for|while|return)\\b"
+        }
+      ]
+    },
+
+    "declaration-keywords": {
+      "comment": "DECLARATIONS — fn, impl, extension, etc",
+      "patterns": [
+        {
+          "name": "keyword.declaration.function.glu",
+          "match": "\\b(fn)\\b"
+        },
+        {
+          "name": "keyword.declaration.impl.glu",
+          "match": "\\b(impl)\\b"
+        },
+        {
+          "name": "keyword.declaration.extension.glu",
+          "match": "\\b(extension)\\b"
+        },
+        {
+          "name": "keyword.declaration.operator.glu",
+          "match": "\\b(operator)\\b"
+        },
+        {
+          "name": "keyword.declaration.init.glu",
+          "match": "\\b(init)\\b"
+        },
+        {
+          "name": "keyword.declaration.override.glu",
+          "match": "\\b(override)\\b"
+        },
+        {
+          "name": "keyword.other.self.glu",
+          "match": "\\b(self)\\b"
+        },
+        {
+          "name": "keyword.other.glu",
+          "match": "\\b(precedence|left|right|effect|signal|state)\\b"
+        }
+      ]
+    },
+
+    "type-names": {
+      "comment": "TYPES — primitivos e built-in",
+      "patterns": [
+        {
+          "name": "storage.type.primitive.glu",
+          "match": "\\b(Int|Float|Bool|String|Void|Never)\\b"
+        },
+        {
+          "name": "storage.type.builtin.option.glu",
+          "match": "\\b(Option)\\b"
+        },
+        {
+          "name": "storage.type.builtin.result.glu",
+          "match": "\\b(Result)\\b"
+        },
+        {
+          "name": "storage.type.builtin.collection.glu",
+          "match": "\\b(List|Map|Set|Element)\\b"
+        },
+        {
+          "name": "storage.type.user.glu",
+          "match": "\\b[A-Z][a-zA-Z0-9]*\\b"
+        }
+      ]
+    },
+
+    "security-namespaces": {
+      "comment": "SECURITY — namespaces seguros. Cor verde",
+      "patterns": [
+        {
+          "name": "support.class.security.glu",
+          "match": "\\b(Security|Jwt|Csrf|Hash|Hmac|Password|Aes|Ed25519|Rsa|Crypto)\\b(?=\\.)"
+        }
+      ]
+    },
+
+    "unsafe-namespaces": {
+      "comment": "INSECURE — namespaces que exigem atenção. Cor warning",
+      "patterns": [
+        {
+          "name": "support.class.insecure.glu",
+          "match": "\\b(Checksum)\\b(?=\\.)"
+        }
+      ]
+    },
+
+    "async-namespaces": {
+      "comment": "ASYNC NAMESPACES — networking, messaging. Cor roxa",
+      "patterns": [
+        {
+          "name": "support.class.async.glu",
+          "match": "\\b(Http|Ws|Net|Dns|Channel|Broadcast|Mailbox|Timer|Signal)\\b(?=\\.)"
+        }
+      ]
+    },
+
+    "io-namespaces": {
+      "comment": "I/O NAMESPACES — file, dir, terminal",
+      "patterns": [
+        {
+          "name": "support.class.io.glu",
+          "match": "\\b(File|Dir|Path|Env|Shell|Terminal|log)\\b(?=\\.)"
+        }
+      ]
+    },
+
+    "data-namespaces": {
+      "comment": "DATA NAMESPACES — formatos, encoding",
+      "patterns": [
+        {
+          "name": "support.class.data.glu",
+          "match": "\\b(Json|Json5|Csv|Toml|Yaml|Xml|Ini|Markdown|Url|Buffer|Base64|Hex|Date|Duration)\\b(?=\\.)"
+        }
+      ]
+    },
+
+    "crypto-namespaces": {
+      "comment": "ID NAMESPACES",
+      "patterns": [
+        {
+          "name": "support.class.id.glu",
+          "match": "\\b(Uuid|NanoId|Snowflake|Id)\\b(?=\\.)"
+        }
+      ]
+    },
+
+    "constants": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.true.glu",
+          "match": "\\b(true)\\b"
+        },
+        {
+          "name": "constant.language.boolean.false.glu",
+          "match": "\\b(false)\\b"
+        },
+        {
+          "name": "constant.language.nil.glu",
+          "match": "\\b(nil)\\b"
+        }
+      ]
+    },
+
+    "builtins": {
+      "comment": "BUILT-IN FUNCTIONS",
+      "patterns": [
+        {
+          "name": "support.function.builtin.io.glu",
+          "match": "\\b(print|println|eprint|eprintln|scanf)\\b(?=\\s*\\()"
+        },
+        {
+          "name": "support.function.builtin.async.glu",
+          "match": "\\b(fetch|sleep)\\b(?=\\s*\\()"
+        },
+        {
+          "name": "support.function.builtin.util.glu",
+          "match": "\\b(uuid|exit|now|args|env|prompt|confirm|glob|regex|shell)\\b(?=\\s*\\()"
+        }
+      ]
+    },
+
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.arrow.glu",
+          "match": "(=>|->)"
+        },
+        {
+          "comment": "FUNCTIONAL OPERATORS — pipe, compose. Cor ciano",
+          "name": "keyword.operator.functional.pipe.glu",
+          "match": "\\|>"
+        },
+        {
+          "name": "keyword.operator.functional.compose.glu",
+          "match": ">>"
+        },
+        {
+          "comment": "ERROR OPERATOR — try propagation. Cor amarelo",
+          "name": "keyword.operator.error.try.glu",
+          "match": "\\?(?![.?])"
+        },
+        {
+          "name": "keyword.operator.optional.chain.glu",
+          "match": "\\?\\."
+        },
+        {
+          "name": "keyword.operator.optional.coalesce.glu",
+          "match": "\\?\\?"
+        },
+        {
+          "name": "keyword.operator.comparison.glu",
+          "match": "(==|!=|<=|>=|<|>)"
+        },
+        {
+          "name": "keyword.operator.logical.glu",
+          "match": "(&&|\\|\\||!)"
+        },
+        {
+          "name": "keyword.operator.range.glu",
+          "match": "(\\.\\.\\.|\\.\\.|\\.\\.=)"
+        },
+        {
+          "comment": "MUTABLE OPERATORS — assignment. Cor quente",
+          "name": "keyword.operator.assignment.compound.glu",
+          "match": "(\\+=|-=|\\*=|/=)"
+        },
+        {
+          "name": "keyword.operator.assignment.glu",
+          "match": "="
+        },
+        {
+          "name": "keyword.operator.arithmetic.power.glu",
+          "match": "\\*\\*"
+        },
+        {
+          "name": "keyword.operator.arithmetic.glu",
+          "match": "[+\\-*/%]"
+        },
+        {
+          "comment": "FORCE UNWRAP — dangerous. Cor vermelha",
+          "name": "keyword.operator.force-unwrap.glu",
+          "match": "!(?!=)"
+        }
+      ]
+    },
+
+    "functions": {
+      "patterns": [
+        {
+          "name": "entity.name.function.definition.glu",
+          "match": "(?<=\\bfn\\s+)([a-zA-Z_][a-zA-Z0-9_]*)"
+        },
+        {
+          "name": "entity.name.function.call.glu",
+          "match": "\\b([a-z_][a-zA-Z0-9_]*)(?=\\s*\\()"
+        }
+      ]
+    },
+
+    "variables": {
+      "patterns": [
+        {
+          "comment": "SHORTHAND CLOSURE PARAMS",
+          "name": "variable.parameter.shorthand.glu",
+          "match": "\\$[0-9]+"
+        },
+        {
+          "comment": "ENUM VARIANT SHORTHAND (.variant)",
+          "name": "variable.other.enummember.glu",
+          "match": "(?<=\\.)\\b(ok|err|some|none)\\b"
+        },
+        {
+          "name": "variable.other.member.glu",
+          "match": "(?<=\\.)([a-zA-Z_][a-zA-Z0-9_]*)(?!\\s*\\()"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,742 @@
+{
+  "name": "Glu Semantic",
+  "type": "dark",
+  "colors": {
+    "editor.background": "#1A1B26",
+    "editor.foreground": "#C0CAF5",
+    "editorCursor.foreground": "#C0CAF5",
+    "editor.lineHighlightBackground": "#1E2030",
+    "editorLineNumber.foreground": "#3B4261",
+    "editorLineNumber.activeForeground": "#737AA2",
+    "editor.selectionBackground": "#33467C",
+    "editor.inactiveSelectionBackground": "#292E42",
+    "sideBar.background": "#16161E",
+    "sideBar.foreground": "#C0CAF5",
+    "activityBar.background": "#16161E",
+    "statusBar.background": "#16161E",
+    "titleBar.activeBackground": "#16161E",
+    "tab.activeBackground": "#1A1B26",
+    "tab.inactiveBackground": "#16161E"
+  },
+  "tokenColors": [
+    {
+      "$comment": "================================================"
+    },
+    {
+      "$comment": "   VALUE SEMANTICS \u2014 green/teal family"
+    },
+    {
+      "$comment": "   Imut\u00e1vel, copiado, seguro por default"
+    },
+    {
+      "$comment": "================================================"
+    },
+    {
+      "name": "VALUE: struct (verde-teal)",
+      "scope": "keyword.declaration.value.struct.glu",
+      "settings": {
+        "foreground": "#4EC9B0",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "VALUE: let (azul-ciano)",
+      "scope": "keyword.declaration.value.let.glu",
+      "settings": {
+        "foreground": "#56B6C2"
+      }
+    },
+    {
+      "name": "VALUE: const (verde-jade)",
+      "scope": "keyword.declaration.value.const.glu",
+      "settings": {
+        "foreground": "#3CBFAD",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "VALUE: enum (verde-menta)",
+      "scope": "keyword.declaration.value.enum.glu",
+      "settings": {
+        "foreground": "#45C6A0",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "VALUE: trait (teal claro)",
+      "scope": "keyword.declaration.value.trait.glu",
+      "settings": {
+        "foreground": "#5CC5C0",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "$comment": "================================================"
+    },
+    {
+      "$comment": "   REFERENCE SEMANTICS \u2014 orange/coral family"
+    },
+    {
+      "$comment": "   Mut\u00e1vel, refer\u00eancia, cuidado"
+    },
+    {
+      "$comment": "================================================"
+    },
+    {
+      "name": "REFERENCE: class (coral)",
+      "scope": "keyword.declaration.reference.class.glu",
+      "settings": {
+        "foreground": "#E5845C",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "REFERENCE: var (laranja suave)",
+      "scope": "keyword.declaration.reference.var.glu",
+      "settings": {
+        "foreground": "#D19A66"
+      }
+    },
+    {
+      "$comment": "================================================"
+    },
+    {
+      "$comment": "   ASYNC/CONCURRENCY \u2014 purple/lilac family"
+    },
+    {
+      "$comment": "   Roda em isolate, paralelo, n\u00e3o-bloqueante"
+    },
+    {
+      "$comment": "================================================"
+    },
+    {
+      "name": "ASYNC: async (roxo vibrante)",
+      "scope": "keyword.control.async.glu",
+      "settings": {
+        "foreground": "#BB9AF7"
+      }
+    },
+    {
+      "name": "ASYNC: await (lil\u00e1s)",
+      "scope": "keyword.control.async.await.glu",
+      "settings": {
+        "foreground": "#A98EDB"
+      }
+    },
+    {
+      "name": "ASYNC: actor (p\u00farpura bold)",
+      "scope": "keyword.control.async.actor.glu",
+      "settings": {
+        "foreground": "#C49BFF",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "ASYNC: spawn (violeta)",
+      "scope": "keyword.control.async.spawn.glu",
+      "settings": {
+        "foreground": "#B48EFF"
+      }
+    },
+    {
+      "$comment": "================================================"
+    },
+    {
+      "$comment": "   STREAM \u2014 ocean blue family"
+    },
+    {
+      "$comment": "   Dados cont\u00ednuos, emit, for await"
+    },
+    {
+      "$comment": "================================================"
+    },
+    {
+      "name": "STREAM: stream (azul oceano)",
+      "scope": "keyword.control.stream.glu",
+      "settings": {
+        "foreground": "#7DCFFF"
+      }
+    },
+    {
+      "name": "STREAM: emit (azul wave)",
+      "scope": "keyword.control.stream.emit.glu",
+      "settings": {
+        "foreground": "#6CB6FF"
+      }
+    },
+    {
+      "$comment": "================================================"
+    },
+    {
+      "$comment": "   FUNCTIONAL \u2014 cyan/teal family"
+    },
+    {
+      "$comment": "   Pattern matching, composi\u00e7\u00e3o, FP"
+    },
+    {
+      "$comment": "================================================"
+    },
+    {
+      "name": "FUNCTIONAL: match (ciano brilhante)",
+      "scope": "keyword.control.functional.match.glu",
+      "settings": {
+        "foreground": "#2AC3DE",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "FUNCTIONAL: guard (turquesa)",
+      "scope": "keyword.control.functional.guard.glu",
+      "settings": {
+        "foreground": "#26BAB0"
+      }
+    },
+    {
+      "name": "FUNCTIONAL: where (aqua)",
+      "scope": "keyword.control.functional.where.glu",
+      "settings": {
+        "foreground": "#34D1BF"
+      }
+    },
+    {
+      "name": "FUNCTIONAL: in (ciano soft)",
+      "scope": "keyword.control.functional.in.glu",
+      "settings": {
+        "foreground": "#4FD1C5"
+      }
+    },
+    {
+      "$comment": "================================================"
+    },
+    {
+      "$comment": "   ERROR HANDLING \u2014 gold/amber family"
+    },
+    {
+      "$comment": "   Precisa de aten\u00e7\u00e3o, trate o erro"
+    },
+    {
+      "$comment": "================================================"
+    },
+    {
+      "name": "ERROR: panic (amber bold)",
+      "scope": "keyword.control.error.panic.glu",
+      "settings": {
+        "foreground": "#FF9E64",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "ERROR: ? operator (gold)",
+      "scope": "keyword.operator.error.try.glu",
+      "settings": {
+        "foreground": "#E0AF68",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "ERROR: Result type (amber light)",
+      "scope": "storage.type.builtin.result.glu",
+      "settings": {
+        "foreground": "#DBAD5E"
+      }
+    },
+    {
+      "name": "ERROR: Option type (gold light)",
+      "scope": "storage.type.builtin.option.glu",
+      "settings": {
+        "foreground": "#D4A652"
+      }
+    },
+    {
+      "$comment": "================================================"
+    },
+    {
+      "$comment": "   UNSAFE/MUTABLE \u2014 red/warning family"
+    },
+    {
+      "$comment": "   Perigo, aten\u00e7\u00e3o redobrada"
+    },
+    {
+      "$comment": "================================================"
+    },
+    {
+      "name": "UNSAFE: unsafe (vermelho)",
+      "scope": "keyword.other.unsafe.glu",
+      "settings": {
+        "foreground": "#F7768E",
+        "fontStyle": "bold underline"
+      }
+    },
+    {
+      "name": "UNSAFE: mut (vermelho suave)",
+      "scope": "keyword.other.mutable.glu",
+      "settings": {
+        "foreground": "#E06C75"
+      }
+    },
+    {
+      "name": "UNSAFE: force unwrap ! (rosa)",
+      "scope": "keyword.operator.force-unwrap.glu",
+      "settings": {
+        "foreground": "#FF6B81",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "UNSAFE: Checksum namespace (vermelho dim)",
+      "scope": "support.class.insecure.glu",
+      "settings": {
+        "foreground": "#D16969",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "$comment": "================================================"
+    },
+    {
+      "$comment": "   PUBLIC \u2014 visibility"
+    },
+    {
+      "$comment": "================================================"
+    },
+    {
+      "name": "PUBLIC: pub (branco bold)",
+      "scope": "keyword.other.visibility.public.glu",
+      "settings": {
+        "foreground": "#E0E0FF",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "$comment": "================================================"
+    },
+    {
+      "$comment": "   DECLARATIONS \u2014 blue family"
+    },
+    {
+      "$comment": "================================================"
+    },
+    {
+      "name": "DECL: fn (azul el\u00e9trico)",
+      "scope": "keyword.declaration.function.glu",
+      "settings": {
+        "foreground": "#7AA2F7",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "DECL: impl (azul m\u00e9dio)",
+      "scope": "keyword.declaration.impl.glu",
+      "settings": {
+        "foreground": "#6E94E8"
+      }
+    },
+    {
+      "name": "DECL: extension (azul lavanda)",
+      "scope": "keyword.declaration.extension.glu",
+      "settings": {
+        "foreground": "#8298D4"
+      }
+    },
+    {
+      "name": "DECL: operator (azul steel)",
+      "scope": "keyword.declaration.operator.glu",
+      "settings": {
+        "foreground": "#7B8EBF"
+      }
+    },
+    {
+      "name": "DECL: init (azul claro)",
+      "scope": "keyword.declaration.init.glu",
+      "settings": {
+        "foreground": "#89B4FA"
+      }
+    },
+    {
+      "name": "DECL: override (azul acinzentado)",
+      "scope": "keyword.declaration.override.glu",
+      "settings": {
+        "foreground": "#7C8CBF"
+      }
+    },
+    {
+      "name": "DECL: self (azul p\u00e1lido)",
+      "scope": "keyword.other.self.glu",
+      "settings": {
+        "foreground": "#9AAFE5",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "$comment": "================================================"
+    },
+    {
+      "$comment": "   CONTROL FLOW \u2014 soft blue"
+    },
+    {
+      "$comment": "================================================"
+    },
+    {
+      "name": "FLOW: if/else/for/while/return (rosa-magenta)",
+      "scope": "keyword.control.flow.glu",
+      "settings": {
+        "foreground": "#C678DD"
+      }
+    },
+    {
+      "$comment": "================================================"
+    },
+    {
+      "$comment": "   IMPORTS \u2014 neutral"
+    },
+    {
+      "$comment": "================================================"
+    },
+    {
+      "name": "IMPORT: import (cinza-azulado)",
+      "scope": "keyword.control.import.glu",
+      "settings": {
+        "foreground": "#9ABCE4"
+      }
+    },
+    {
+      "name": "IMPORT: from (cinza-azulado light)",
+      "scope": "keyword.control.import.from.glu",
+      "settings": {
+        "foreground": "#8AACCC"
+      }
+    },
+    {
+      "name": "IMPORT: as (cinza)",
+      "scope": "keyword.control.import.as.glu",
+      "settings": {
+        "foreground": "#7D9BB5"
+      }
+    },
+    {
+      "$comment": "================================================"
+    },
+    {
+      "$comment": "   TYPES \u2014 warm green"
+    },
+    {
+      "$comment": "================================================"
+    },
+    {
+      "name": "TYPE: primitives (verde-amarelo)",
+      "scope": "storage.type.primitive.glu",
+      "settings": {
+        "foreground": "#9ECE6A"
+      }
+    },
+    {
+      "name": "TYPE: collections (verde oliva)",
+      "scope": "storage.type.builtin.collection.glu",
+      "settings": {
+        "foreground": "#8DB860"
+      }
+    },
+    {
+      "name": "TYPE: user defined (verde claro)",
+      "scope": "storage.type.user.glu",
+      "settings": {
+        "foreground": "#A5D672"
+      }
+    },
+    {
+      "$comment": "================================================"
+    },
+    {
+      "$comment": "   NAMESPACES by category"
+    },
+    {
+      "$comment": "================================================"
+    },
+    {
+      "name": "NS: Security (verde-seguro)",
+      "scope": "support.class.security.glu",
+      "settings": {
+        "foreground": "#73C991",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "NS: Async/Net (roxo-net)",
+      "scope": "support.class.async.glu",
+      "settings": {
+        "foreground": "#A87FE0"
+      }
+    },
+    {
+      "name": "NS: I/O (azul-steel)",
+      "scope": "support.class.io.glu",
+      "settings": {
+        "foreground": "#7CAFC2"
+      }
+    },
+    {
+      "name": "NS: Data formats (laranja-data)",
+      "scope": "support.class.data.glu",
+      "settings": {
+        "foreground": "#D4A76A"
+      }
+    },
+    {
+      "name": "NS: IDs (teal-id)",
+      "scope": "support.class.id.glu",
+      "settings": {
+        "foreground": "#5AC5B5"
+      }
+    },
+    {
+      "$comment": "================================================"
+    },
+    {
+      "$comment": "   OPERATORS"
+    },
+    {
+      "$comment": "================================================"
+    },
+    {
+      "name": "OP: arrow =>, -> (cinza claro)",
+      "scope": "keyword.operator.arrow.glu",
+      "settings": {
+        "foreground": "#ABB2BF"
+      }
+    },
+    {
+      "name": "OP: pipe |> (ciano-funcional)",
+      "scope": "keyword.operator.functional.pipe.glu",
+      "settings": {
+        "foreground": "#22D4EF",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "OP: compose >> (turquesa-funcional)",
+      "scope": "keyword.operator.functional.compose.glu",
+      "settings": {
+        "foreground": "#20C5A8",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "OP: ?. optional chain (amarelo suave)",
+      "scope": "keyword.operator.optional.chain.glu",
+      "settings": {
+        "foreground": "#C8AE6E"
+      }
+    },
+    {
+      "name": "OP: ?? nil coalesce (amber suave)",
+      "scope": "keyword.operator.optional.coalesce.glu",
+      "settings": {
+        "foreground": "#BFA862"
+      }
+    },
+    {
+      "name": "OP: comparison (cinza m\u00e9dio)",
+      "scope": "keyword.operator.comparison.glu",
+      "settings": {
+        "foreground": "#89ACB8"
+      }
+    },
+    {
+      "name": "OP: logical (cinza-azul)",
+      "scope": "keyword.operator.logical.glu",
+      "settings": {
+        "foreground": "#8AAABE"
+      }
+    },
+    {
+      "name": "OP: range .. (ciano dim)",
+      "scope": "keyword.operator.range.glu",
+      "settings": {
+        "foreground": "#5EAAB5"
+      }
+    },
+    {
+      "name": "OP: assignment = (cinza claro)",
+      "scope": "keyword.operator.assignment.glu",
+      "settings": {
+        "foreground": "#A0AAB8"
+      }
+    },
+    {
+      "name": "OP: compound assign += -= (laranja-mutable)",
+      "scope": "keyword.operator.assignment.compound.glu",
+      "settings": {
+        "foreground": "#CC9560"
+      }
+    },
+    {
+      "name": "OP: arithmetic (cinza)",
+      "scope": "keyword.operator.arithmetic.glu",
+      "settings": {
+        "foreground": "#95A0B0"
+      }
+    },
+    {
+      "name": "OP: power ** (cinza bold)",
+      "scope": "keyword.operator.arithmetic.power.glu",
+      "settings": {
+        "foreground": "#9DA8B8",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "$comment": "================================================"
+    },
+    {
+      "$comment": "   FUNCTIONS + VARIABLES"
+    },
+    {
+      "$comment": "================================================"
+    },
+    {
+      "name": "FUNC: definition (azul brilhante)",
+      "scope": "entity.name.function.definition.glu",
+      "settings": {
+        "foreground": "#6D98F0"
+      }
+    },
+    {
+      "name": "FUNC: call (branco-azulado)",
+      "scope": "entity.name.function.call.glu",
+      "settings": {
+        "foreground": "#DCDFE4"
+      }
+    },
+    {
+      "name": "BUILTIN: io (azul-steel)",
+      "scope": "support.function.builtin.io.glu",
+      "settings": {
+        "foreground": "#6FA2B8"
+      }
+    },
+    {
+      "name": "BUILTIN: async (roxo-light)",
+      "scope": "support.function.builtin.async.glu",
+      "settings": {
+        "foreground": "#9E83CC"
+      }
+    },
+    {
+      "name": "BUILTIN: util (ciano-light)",
+      "scope": "support.function.builtin.util.glu",
+      "settings": {
+        "foreground": "#52A0AA"
+      }
+    },
+    {
+      "name": "VAR: $0 shorthand (laranja-light)",
+      "scope": "variable.parameter.shorthand.glu",
+      "settings": {
+        "foreground": "#C89560",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "VAR: .ok .err .some .none (amber)",
+      "scope": "variable.other.enummember.glu",
+      "settings": {
+        "foreground": "#D5A858"
+      }
+    },
+    {
+      "name": "VAR: member access (cinza claro)",
+      "scope": "variable.other.member.glu",
+      "settings": {
+        "foreground": "#B8C0D0"
+      }
+    },
+    {
+      "$comment": "================================================"
+    },
+    {
+      "$comment": "   CONSTANTS + STRINGS + NUMBERS"
+    },
+    {
+      "$comment": "================================================"
+    },
+    {
+      "name": "CONST: true (verde)",
+      "scope": "constant.language.boolean.true.glu",
+      "settings": {
+        "foreground": "#6BBF88"
+      }
+    },
+    {
+      "name": "CONST: false (vermelho suave)",
+      "scope": "constant.language.boolean.false.glu",
+      "settings": {
+        "foreground": "#D46A73"
+      }
+    },
+    {
+      "name": "CONST: nil (cinza dim)",
+      "scope": "constant.language.nil.glu",
+      "settings": {
+        "foreground": "#636D83",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "STRING (verde-string)",
+      "scope": "string.quoted.double.glu, string.quoted.triple.glu",
+      "settings": {
+        "foreground": "#A8D27A"
+      }
+    },
+    {
+      "name": "STRING: interpolation (verde-brilhante)",
+      "scope": "punctuation.definition.interpolation.begin.glu, punctuation.definition.interpolation.end.glu",
+      "settings": {
+        "foreground": "#68C085"
+      }
+    },
+    {
+      "name": "STRING: escape (laranja-escape)",
+      "scope": "constant.character.escape.glu",
+      "settings": {
+        "foreground": "#C99B5E"
+      }
+    },
+    {
+      "name": "NUMBER: integer (laranja-light)",
+      "scope": "constant.numeric.integer.glu",
+      "settings": {
+        "foreground": "#F29358"
+      }
+    },
+    {
+      "name": "NUMBER: float (laranja)",
+      "scope": "constant.numeric.float.glu",
+      "settings": {
+        "foreground": "#F0925A"
+      }
+    },
+    {
+      "name": "NUMBER: hex (laranja-teal)",
+      "scope": "constant.numeric.hex.glu",
+      "settings": {
+        "foreground": "#E88D52"
+      }
+    },
+    {
+      "name": "NUMBER: binary (laranja-dim)",
+      "scope": "constant.numeric.binary.glu",
+      "settings": {
+        "foreground": "#D4854A"
+      }
+    },
+    {
+      "name": "COMMENT (cinza escuro)",
+      "scope": "comment.line.double-slash.glu, comment.block.glu",
+      "settings": {
+        "foreground": "#565F89",
+        "fontStyle": "italic"
+      }
+    }
+  ]
+}
